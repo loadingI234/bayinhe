@@ -2878,10 +2878,16 @@ class MainActivity : Activity() {
         val titleTv = ui.text(title, 40f, C.WHITE, true)
         titleTv.maxLines = 1; titleTv.ellipsize = android.text.TextUtils.TruncateAt.END
         panel.addView(titleTv, ui.lp(762, -2))
+        var subH = 0
         if (sub.isNotEmpty()) {
             val subTv = ui.text(sub, 26f, C.WHITE60)
-            subTv.gravity = Gravity.CENTER
+            // 长文（关于/免责声明）左对齐好读；短提示仍居中，同网页 .modalTip
+            subTv.gravity = if (sub.length > 60) Gravity.START else Gravity.CENTER
+            subTv.setLineSpacing(0f, 1.35f)
             panel.addView(subTv, ui.lp(762, -2, 0, 14, 0, 0))
+            // 按 762 宽/26 字号估算折行数算高度，长文不被固定弹窗高裁切
+            val lines = sub.split("\n").sumOf { maxOf(1, (it.length + 28) / 29) }
+            subH = 14 + lines * 38
         }
         panel.addView(ui.spacer(1, 24))
         var first: View? = null
@@ -2903,7 +2909,7 @@ class MainActivity : Activity() {
         itemScroll.addView(itemBox, ViewGroup.LayoutParams(-1, -2))
         val itemsH = minOf(items.size * 94 + 12, 700)
         panel.addView(itemScroll, ui.lp(762, itemsH))
-        val h = (170 + itemsH + if (sub.isNotEmpty()) 50 else 0).coerceAtMost(980)
+        val h = (170 + itemsH + subH).coerceAtMost(980)
         dialogLayer.addView(panel, ui.flp(850, h, Gravity.CENTER))
         dialogLayer.visibility = View.VISIBLE
         noClip(dialogLayer)
@@ -3859,11 +3865,15 @@ class MainActivity : Activity() {
     }
     fun showAbout() {
         showDialog("关于八音盒", listOf("知道了" to { closeDialog() }),
-            "八音盒 1.0 · 原生 Android TV 音乐软件（约 3MB）\n" +
-                "不内置音源：洛雪协议脚本由你自己获取导入（扫码/链接/本地文件）\n" +
-                "功能：在线搜索播放、首页榜单推荐、歌单导入（QQ/网易云链接）、" +
-                "本地音乐、下载、歌词翻译、沉浸式播放、无限播放、主题背景\n" +
-                "数据只存电视本地；覆盖安装新版不丢数据")
+            "八音盒 1.0 · 原生 Android TV 音乐软件\n" +
+                "为大屏和遥控器设计的音乐播放器。数据只存电视本地，覆盖安装不丢数据。\n\n" +
+                "免责声明\n" +
+                "1. 本软件仅为音乐播放器，不内置、不提供、不分发任何音源脚本及音乐内容。\n" +
+                "2. 在线播放需使用者自行导入洛雪协议音源脚本（扫码/链接/本地文件），" +
+                "脚本的来源、合法性及使用后果由使用者自行承担。\n" +
+                "3. 歌曲、歌词、封面等内容的版权归原作者及相应音乐平台所有。" +
+                "请遵守各平台服务条款与版权法规，仅供个人学习使用，不得用于商业或侵权用途。\n" +
+                "4. 因使用第三方脚本或内容产生的纠纷与损失，本软件及作者不承担责任。")
     }
 
     // ---------- 文件选择 ----------
