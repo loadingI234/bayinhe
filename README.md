@@ -2,7 +2,6 @@
 
 **八音盒**是一款专为大屏电视与遥控器设计的 **Android TV 音乐播放器（TV音乐 / 电视音乐软件）**：液态玻璃界面、牛皮纸颗粒质感主题、沉浸式黑胶播放页，五页结构（首页 / 搜索 / 喜欢 / 最近 / 我的）全部用方向键操作，不依赖触屏。原生 Kotlin 开发、零第三方依赖，APK 只有约 1.9MB，老电视也能装。
 
-**项目地址：[https://github.com/loadingI234/bayinhe](https://github.com/loadingI234/bayinhe)**
 
 > 关键词：八音盒、TV音乐、Android TV、电视音乐播放器、安卓电视音乐软件、遥控器音乐 App、洛雪音源、LX Music 协议、黑胶播放页、歌词翻译、电视听歌
 
