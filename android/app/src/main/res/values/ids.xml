@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_ok" type="id" />
+    <item name="tag_long" type="id" />
+    <item name="tag_zone" type="id" />
+    <item name="tag_key" type="id" />
+    <item name="tag_radius" type="id" />
+    <item name="tag_scale" type="id" />
+</resources>
